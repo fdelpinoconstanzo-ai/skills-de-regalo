@@ -9,7 +9,7 @@ stacks:
   - any
 ---
 
-# Humo Detector 🧯
+# Humo Detector
 
 **Propósito:** auditar promesas de marketing de IA y separar lo verificable del humo, antes de que pagues tiempo o dinero.
 
@@ -82,12 +82,20 @@ Si más de la mitad de los criterios son N/A, no puntúes: el veredicto es **"ma
 | Comparación sin metodología | 2 | "10x más rápido" sin contra qué |
 | Reloj de arena | 2 | "solo hoy" |
 | Prueba social | 1 | pide comentarios, pero no hay comentarios que revisar |
-| Embudo revelado | 1 | comentar → DM → upsell probable |
-| Prompts renombrados | 2 | un párrafo de instrucciones ≠ skill |
-| Conocimiento gratuito | 2 | la doc oficial cubre lo mismo |
+| Embudo revelado | 1 | comentar → DM antes de entregar |
+| Prompts renombrados | N/A | desde el post no se ven las skills |
+| Conocimiento gratuito | N/A | no verificable desde el post: va a pendientes |
 | Criterio de éxito | 2 | nunca dice qué resultado cuenta |
 
-`14/16 = 88% → humo industrial.`
+`10/12 = 83% → humo industrial · 3 N/A`
+
+## Criterio de éxito
+
+El informe sirvió si:
+
+- cada hallazgo tiene cita exacta del material;
+- otra persona con el mismo material llega al mismo veredicto;
+- las peticiones para limpiar el humo se pueden enviar tal cual a quien vende.
 
 ## Qué NO hace
 

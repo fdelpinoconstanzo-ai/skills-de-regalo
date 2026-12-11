@@ -8,7 +8,7 @@ stacks:
   - any
 ---
 
-# Review Doble 🔁
+# Review Doble
 
 **Propósito:** revisar código en dos pasadas opuestas antes de considerarlo terminado. Inspirada en review de producción real, no en review de tutorial.
 
@@ -24,7 +24,7 @@ stacks:
 4. **Prioridad por categoría:** (1) pérdida o corrupción de datos, (2) seguridad, (3) condiciones de carrera, (4) bugs funcionales, (5) mantenibilidad. El estilo solo entra si afecta corrección o mantenimiento.
 5. **Alcance declarado.** Qué archivos o diff se revisan y qué queda fuera. Sin alcance, el "listo" no significa nada.
 
-## Pasada 1 — Atacante 🔥
+## Pasada 1 — Atacante
 
 Interrogar el código como alguien que quiere romperlo:
 
@@ -34,7 +34,7 @@ Interrogar el código como alguien que quiere romperlo:
 - **Fallos externos:** ¿qué pasa si la red cae a mitad de operación? ¿el tercero devuelve 500 o cambia el formato? ¿existe timeout?
 - **Estado residual:** si el proceso muere a la mitad, ¿el sistema queda consistente o a medias?
 
-## Pasada 2 — Constructor 🏗️
+## Pasada 2 — Constructor
 
 Interrogar el código como alguien que tendrá que mantenerlo:
 
@@ -58,7 +58,7 @@ Tabla única, ordenada por categoría (no por severidad):
 
 Además:
 
-1. Si hay condiciones de carrera, describir la interlección exacta (paso A del hilo 1, paso B del hilo 2).
+1. Si hay condiciones de carrera, describir el intercalado exacto (paso A del hilo 1, paso B del hilo 2).
 2. Sección **sospechas no confirmadas**: lo que no se pudo reproducir, con qué faltaría para confirmarlo.
 3. **Veredicto:** listo pa' merge / listo con fixes / volver a diseñar.
 4. Si no hay hallazgos, decirlo explícito ("revisado sin hallazgos") y declarar qué se revisó y qué no.
@@ -72,8 +72,16 @@ ambos insertan y descuentan → stock=-1 y dos cargos.
 Fix mínimo: UPDATE ... WHERE stock >= qty y verificar filas afectadas; reintentar si 0.
 ```
 
+## Criterio de éxito
+
+La review sirvió si:
+
+- cada hallazgo bloqueante se reproduce con su secuencia;
+- el fix mínimo lo elimina sin romper otra cosa;
+- el alcance deja claro qué se revisó y qué quedó fuera.
+
 ## Qué NO hace
 
 - No reescribe todo el código: propone el fix mínimo por hallazgo.
 - No discute estilo si no afecta corrección o mantenimiento.
-- No aprueba por falta de hallazgos: si no encontró nada, se revisa de nuevo con más malicia.
+- No aprueba por falta de hallazgos: si no encontró nada, se revisa una segunda vez con más malicia; si sigue sin hallazgos, se declara "revisado sin hallazgos" con el alcance.
